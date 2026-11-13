@@ -62,7 +62,7 @@ Commit history is an incomplete record of development. Squashes, renames, shallo
 
 Social analysis is off by default. When enabled, it reports historical commit attribution; it does not measure knowledge, productivity, or a bus factor. The tool does not calculate CodeScene Code Health, defect probabilities, or financial returns.
 
-See the [validation record](VALIDATION.md) for completed checks and compatibility limits. Real-repository calibration and live testing in both agents remain [planned work](references/next-phases.md).
+See the [validation record](VALIDATION.md) for completed checks and compatibility limits. Two user-reported applications are tracked in the [pilot register](references/pilot-calibration.md); independent evidence checks, maintainer review and live testing in both agents remain [follow-up work](references/next-phases.md).
 
 Outputs can reveal private paths, commit IDs, and contribution patterns. Treat them with the same care as the repository.
 

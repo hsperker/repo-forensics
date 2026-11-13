@@ -62,3 +62,16 @@ This is a packaging and documentation change; the evidence schema, tool version 
 After the rename, all 26 tests passed with no skips on Python 3.15.2 (19.068 seconds). The skill manifest validator, syntax/JSON checks and all local documentation links passed. The renamed CLI reproduced the bundled example evidence byte for byte.
 
 Book references cite the physical 2024 second edition by author, publisher, ISBN, and printed page numbers.
+
+
+## Report calibration update, 2026-11-13
+
+The user supplied two real-repository assessment reports. Reviewing their prose exposed unsupported assurances in summaries, overbroad extraction proposals and confusion between file-level measures and method-level interpretations. The reporting guide now includes a final claim check and makes the smallest supported next action and behavioral acceptance criteria explicit. The [pilot register](references/pilot-calibration.md) records all six reported findings with evidence verification, maintainer decisions and outcomes pending. Private reports and repository source are not bundled.
+
+A [synthetic pressure packet](tests/fixtures/report-calibration.md) exercises these decisions using invented input. Five fresh-context control reports were written without the skill, followed by five fresh-context reports using the updated skill and its reporting/investigation/metrics references. The packet and request were identical; the rubric and previous reports were withheld from each author. The [evaluation record](tests/behavioral-scenarios.md) documents the setup, observable criteria and results. This tests report drafting from supplied evidence, not extraction, live host discovery or execution against either private repository.
+
+The controls already avoided most of the overclaims found in the user-supplied pilots. This small comparison is regression coverage and does not establish a causal improvement, general reliability or maintainer usefulness. Exact model identifiers were not captured; the trials used fresh subagents with the authoring session's inherited configuration, not a Codex/Claude Code compatibility matrix.
+
+The deterministic evidence scripts, schema and tool version 1.0.1 are unchanged. Independent evidence reproduction, shorter/longer-window checks and maintainer validation remain open; supplied reports and a successful synthetic trial do not complete real-repository calibration.
+
+After the update, the full suite passed **26/26 with no skips** on Python 3.15.2 and Git 2.54.0 on macOS (22.928 seconds). The skill manifest validator passed using cached authoring-only PyYAML, and the bundled example evidence reproduced byte for byte. An independent review found no important documentation defect; two minor rubric ambiguities were clarified and their effect on scoring is recorded in the evaluation results.

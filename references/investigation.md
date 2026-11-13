@@ -8,7 +8,7 @@ Read only the lens needed for the question. Inspect source and representative di
 2. Compare revisions with the file's current size, then inspect responsibility boundaries, nested decisions, names and domain concepts. Use the book's cohesion and abstraction principles to identify a bounded improvement. No AST-based cohesion or cognitive-complexity measure is bundled.
 3. For a shortlisted path, add it to `trend_paths` and rerun against the same SHA/window. Compare nonblank lines with total, mean and maximum indentation. Total indentation can grow just because more similarly shaped code was added. A falling count may be a formatter, a deletion, or extraction into another file rather than an improvement.
 4. Read change reasons and diffs around notable samples. Look for migrations, new domain requirements, formatting, code generation, healthy test maintenance and ongoing refactoring as alternative explanations.
-5. Recommend one coherent slice only after identifying a concrete comprehension or change problem. Preserve its public contract and name the regression behavior to validate. An assessment proposes the slice; it does not implement it.
+5. Recommend one coherent slice only after identifying a concrete comprehension or change problem. Relate it to an upcoming or representative task, preserve its public contract and name the regression behavior to validate. If the boundary or shared policy is unclear, the next action is to investigate that question. An assessment proposes the slice; it does not implement it.
 
 Sampling cannot establish what happened between snapshots. A stable mean cannot establish that complexity is stable at the method level. Comparing languages or format conventions using absolute indentation scores is particularly weak. If all active code is straightforward, say so; do not manufacture debt to fill the report.
 
@@ -64,3 +64,5 @@ To limit group-decision bias, collect individual observations before a meeting, 
 Use high confidence for a directly reproduced count or inspected source relationship under well-understood coverage. Use lower confidence for causes that require missing business, runtime or organizational data. Distinguish confidence in measurement from confidence in interpretation.
 
 Stop when additional metrics would not change the next decision. Report a short prioritized set, explicit unknowns and the next validation task. If needed data is absent, leave the conclusion open and name the precise source required. A clean, inconclusive or limited-history assessment is a valid result.
+
+Before delivery, use the [reporting guide's final claim check](reporting.md#final-claim-check). Apply it to the decision-first summary as well as each finding, where a qualified observation can otherwise become an unsupported assurance or promised benefit.

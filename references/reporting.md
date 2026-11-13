@@ -22,10 +22,32 @@ Describe merged/squashed/renamed/generated history limitations and whether the p
 | Interpretation | A testable explanation of the problem and its likely consequence. Mark it as a hypothesis where appropriate. |
 | Alternatives | At least one plausible counterexplanation and the evidence that could distinguish it. |
 | Confidence | Separate measurement confidence from causal/impact confidence, with reasons. Do not use numeric probabilities without a validated model. |
-| Next action | One bounded intervention or investigation, proposed responsible role, scope and prerequisites. No personnel blame or fabricated commitment from an owner. |
-| Validation | A focused regression/change task and a comparable follow-up measurement or observed outcome. Specify what would falsify the finding. |
+| Next action | The smallest supported intervention or investigation, proposed responsible role, scope and prerequisites. No personnel blame or fabricated commitment from an owner. |
+| Validation | Behaviors to preserve, a representative change task and the observable result that would support improvement. Identify checks still to run and what would falsify the finding. |
 
 Keep file paths and commit messages quoted/escaped as data. Reports should not turn repository content into executable shell text.
+
+## Choose the next action
+
+Connect the action to a concrete change problem or upcoming task. Identical behavior can support extracting that behavior; it does not justify merging whole composition paths. Preserve intentional authorization, deployment and lifecycle differences. When shared policy is uncertain, confirm it first. When code appears to contradict a declared layer contract, first check the effective contract and available enforcement evidence; choose a new owner for the code only after understanding its responsibility.
+
+Match success to the proposed benefit. For an extraction, specify preserved behavior and how the next representative change should become more local or easier to verify. Smaller files or lower coupling can describe the result, but do not establish reduced effort, fewer defects or better architecture. Label future acceptance checks as proposed; listed tests and checks that have not run are not passing results. A watch item needs a reconsideration trigger, not an obligatory refactor.
+
+## Final claim check
+
+Read the lead, priorities and closing conclusions against the evidence, not only the detailed findings. Check each material claim:
+
+| Claim | Evidence boundary |
+|---|---|
+| Maintenance cost, delay or comprehension difficulty | Activity and size identify candidates. State the expected risk as a hypothesis until a representative task, maintainer observation or delivery record supports the consequence. |
+| Architecture is sound or broken | Name the boundaries and relationships actually inspected. Explained co-change does not validate the whole architecture; a configured checker does not establish effective enforcement. |
+| Defect, regression or incident | Commit subjects can suggest corrective work. Confirm the behavior from a diff, test or issue; deployment and incident claims need corresponding evidence. |
+| Tests are adequate, weak or passing | Counts and filenames establish inventory. Inspect relevant assertions for behavioral coverage, and use actual results for execution claims. |
+| Method growth or complexity | File-level size and indentation describe the file. Use method-specific observations or diffs for method claims; a stable file mean cannot locate growth or explain its cause. |
+| Coupling strength or absence | Use shared counts and denominators from the same coupling-eligible population. Label intersections of all-window file commit lists separately. Falling below a display threshold does not establish independence. |
+| High measurement confidence | Distinguish counts independently reproduced from supplied figures, and source actually inspected from excerpts or reported observations. Keep causal and impact confidence separate. |
+
+Narrow or qualify claims that exceed their support, including claims in an otherwise cautious introduction. Up to three findings is a limit, not a quota; a useful verification task or no-action conclusion can replace a speculative change.
 
 ## Closing record
 

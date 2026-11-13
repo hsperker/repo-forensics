@@ -37,4 +37,6 @@ Social analysis is off by default. Enable it only when contribution analysis is 
 
 Use the contract in [reporting](references/reporting.md). Separate measured facts, source observations, hypotheses, and unknowns. Each significant finding needs evidence, confidence with reasons, an alternative explanation, a bounded next action, and a way to validate improvement. Return fewer findings when evidence is weak, including zero confirmed problems.
 
+Before returning, apply the reporting guide's final claim check to the lead and recommendations as well as the findings. Choose the smallest supported next action; when intent or enforcement is unknown, resolving that question can be the entire recommendation.
+
 Never invent CodeScene Code Health, defect probabilities, financial savings, or staff bottlenecks. Report unavailable measures as unmeasured. Read [next phases](references/next-phases.md) when a question needs unsupported data or analyses. [The example](examples/report.md) demonstrates the expected separation.
