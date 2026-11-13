@@ -1,61 +1,83 @@
 # Repo Forensics
 
-A portable assessment skill for Codex and Claude Code, grounded in Adam Tornhill's *Your Code as a Crime Scene*, second edition (2024). It combines reproducible Git evidence with an agent's investigation of code, architecture and context.
+Decide where to investigate before you refactor.
 
-This package is an independent implementation. No endorsement by the author, publisher or CodeScene is claimed. The book is a methodological reference and is not included.
+Repo Forensics is an experimental skill for **Codex and Claude Code**. It uses Git history and source inspection to find maintenance hotspots and review architecture.
 
-Start with [SKILL.md](SKILL.md). The [chapter map](references/book-techniques.md) covers Parts I–III, distinguishes implemented evidence from manual/deferred techniques, and cites the physical book's printed pages. The book is not included or needed at runtime.
+Scripts collect reproducible evidence. The agent inspects code and diffs, weighs alternative explanations, and writes a short report. Each finding includes evidence, confidence, a next step, and a way to check the result.
 
-## Use the same folder in either agent
+See the [example assessment](examples/report.md), built from a synthetic repository.
 
-Copy the **entire** `repo-forensics` directory, retaining scripts, config and references:
+## What it examines
 
-| Host | Project installation | Personal installation |
+- **Hotspots:** files that change often, alongside their size and indentation trends.
+- **Change dependencies:** files that repeatedly change in the same commit, with counts and supporting commit IDs.
+- **Architecture:** how changes cross boundaries you define, including application and test code.
+- **Contribution patterns:** optional commit-attribution summaries for onboarding and continuity questions.
+
+The methods come from Adam Tornhill's *Your Code as a Crime Scene*, second edition (2024). The [chapter map](references/book-techniques.md) explains which techniques are automated, which need judgment, and which remain unimplemented.
+
+## Install and use
+
+Requires **Python 3.10+** and **Git 2.43+**. Uses only the Python standard library.
+
+Clone or download this repository. Copy its entire contents into one of these directories:
+
+| Agent | For one project | For all your projects |
 |---|---|---|
 | Codex | `.agents/skills/repo-forensics/` | `~/.agents/skills/repo-forensics/` |
 | Claude Code | `.claude/skills/repo-forensics/` | `~/.claude/skills/repo-forensics/` |
 
-These paths follow [official Codex skill documentation](https://learn.chatgpt.com/docs/build-skills) and [official Claude Code skill documentation](https://code.claude.com/docs/en/skills), checked 2026-10-29. The package uses only common `name`/`description` frontmatter and relative resources. No hooks, dynamic prompt commands, MCP server or provider-specific substitutions are required. Installation writes a skill folder; the assessment itself reads the target repository. This delivery does not install anything into personal settings.
-
-Invoke it by name in your agent, for example:
+Ask your agent:
 
 ```text
-Use the repo-forensics skill to assess this repository's maintenance
-hotspots and architecture. Use 2025-10-29 through 2026-10-28 inclusive,
-pin the current HEAD, keep social analysis disabled, and investigate at most
-three useful candidates. Save the report and evidence outside the repository.
+Use repo-forensics to assess this repository's maintenance hotspots and
+architecture. Pin the current HEAD and use the past 12 months of history,
+stating the exact dates. Investigate up to three useful candidates.
+Keep social analysis off. Save the evidence and report outside the repository.
 ```
 
-Claude Code also exposes `/repo-forensics`. Natural-language invocation avoids depending on host-specific command syntax. Start a fresh session if your host has not discovered a newly copied skill. Host loading was documented and the portable CLI tested; live end-to-end launches in both agent products were not performed.
+Claude Code also exposes `/repo-forensics`. Start a fresh session if the skill does not appear. See the official [Codex](https://learn.chatgpt.com/docs/build-skills) and [Claude Code](https://code.claude.com/docs/en/skills) setup instructions.
 
-## Run the evidence tool directly
+Assessment reads committed history and source. It leaves the repository unchanged and runs no project code, builds, or hooks. See [SKILL.md](SKILL.md) for the workflow.
 
-Python 3.10+ and Git 2.43+ are required. No dependencies or installation commands:
+## Run the evidence tool on its own
+
+From the cloned skill directory:
 
 ```sh
-python3 /path/to/repo-forensics/scripts/assess.py \
+python3 scripts/assess.py \
   --repo /path/to/repository --revision HEAD \
-  --since 2025-10-29 --until 2026-10-29 \
+  --since 2025-11-13 --until 2026-11-13 \
   > /path/outside/repository/evidence.json
 ```
 
-The UTC end is **exclusive**. JSON is deterministic for pinned inputs; no project code, hooks or build commands are executed. Configuration overrides are optional; use `--config /path/outside/repository/config.json`. See [metric definitions and configuration](references/metrics.md) before interpreting the output. Public evidence redacts raw social configuration identities.
+Choose dates that fit your question. The start is inclusive and the end exclusive, both at midnight UTC. Output records the pinned revision, settings, counts, and limitations.
 
-The core reports revision activity, text shape, sampled trends, co-change support/rates/SOC and explicit component summaries. Contribution distributions require opt-in. The agent then inspects candidates and writes a short [report](references/reporting.md). No CodeScene Code Health, defect probability, effort, ROI, truck factor or productivity score is calculated.
+Use `--config /path/to/config.json` for exclusions, component boundaries, or trend paths. See [metric definitions and configuration](references/metrics.md) before interpreting the numbers.
 
-## Verify and explore
+## Limits
+
+Commit history is an incomplete record of development. Squashes, renames, shallow clones, and generated files can distort the results. File size and indentation are rough complexity proxies. A hotspot or coupled pair needs investigation before it becomes a refactoring recommendation.
+
+Social analysis is off by default. When enabled, it reports historical commit attribution; it does not measure knowledge, productivity, or a bus factor. The tool does not calculate CodeScene Code Health, defect probabilities, or financial returns.
+
+See the [validation record](VALIDATION.md) for completed checks and compatibility limits. Real-repository calibration and live testing in both agents remain [planned work](references/next-phases.md).
+
+Outputs can reveal private paths, commit IDs, and contribution patterns. Treat them with the same care as the repository.
+
+## Run the tests
+
+From the cloned skill directory:
 
 ```sh
-python3 -B -m unittest discover -s /path/to/repo-forensics/tests -p 'test_*.py' -v
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Tests create and remove temporary synthetic repositories. They intentionally write fixtures; assessment scripts do not write target repositories. The sample can be recreated with [the fixture builder](tests/make_example.py); see [example report](examples/report.md) and [validation record](VALIDATION.md).
+Tests create and remove temporary Git repositories. Recreate the example with the [fixture builder](tests/make_example.py).
 
-The [next phases](references/next-phases.md) prioritize real-repository calibration, history fidelity and focused source/data adapters. Keep assessment outputs private where paths, commit SHAs or contribution patterns reveal sensitive information.
+## License and attribution
 
+The original code, skill instructions, reference notes, and synthetic examples use the [MIT License](LICENSE).
 
-## License
-
-The original code, skill instructions, reference notes and synthetic examples in this repository are licensed under the [MIT License](LICENSE).
-
-Adam Tornhill's book and other cited third-party works retain their own rights and are not covered by this project's license. The book is not distributed with the project.
+This is an independent project. No endorsement by Adam Tornhill, the publisher, or CodeScene is claimed. The book and other cited works retain their own rights; they are not distributed with this project or covered by its license.
