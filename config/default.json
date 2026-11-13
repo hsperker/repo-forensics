@@ -1,0 +1,15 @@
+{
+  "include": ["*"],
+  "exclude": ["vendor/*", "*/vendor/*", "node_modules/*", "*/node_modules/*", "dist/*", "*/dist/*", "build/*", "*/build/*", "*.min.js", "*.map", "*.lock", "package-lock.json", "*/package-lock.json", "yarn.lock", "pnpm-lock.yaml"],
+  "coupling_max_files": 50,
+  "coupling_min_shared": 3,
+  "coupling_min_degree": 0.5,
+  "components": [],
+  "tab_width": 4,
+  "trend_paths": [],
+  "trend_max_samples": 12,
+  "max_blob_bytes": 2000000,
+  "max_commits": 20000,
+  "max_files": 50000,
+  "social": {"enabled": false, "aliases": {}, "exclude_authors": []}
+}

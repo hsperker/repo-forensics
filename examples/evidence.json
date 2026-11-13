@@ -1,0 +1,441 @@
+{
+  "components": {
+    "activity": [
+      {
+        "monthly_revisions": {
+          "2024-01": 6
+        },
+        "name": "application",
+        "revisions": 6,
+        "sum_of_coupling": 4
+      },
+      {
+        "monthly_revisions": {
+          "2024-01": 2
+        },
+        "name": "documentation",
+        "revisions": 2,
+        "sum_of_coupling": 0
+      },
+      {
+        "monthly_revisions": {
+          "2024-01": 5
+        },
+        "name": "tests",
+        "revisions": 5,
+        "sum_of_coupling": 4
+      }
+    ],
+    "coupling": [
+      {
+        "a": "application",
+        "a_commits": 5,
+        "a_given_b": 1.0,
+        "b": "tests",
+        "b_commits": 4,
+        "b_given_a": 0.8,
+        "degree": 0.888889,
+        "evidence_commits": [
+          "325f68ebc9d5605d8fe7109442c69070a2df7190",
+          "518aafe765298165d11395e40bb7ae258d2535b9",
+          "59a130ef75c0d4f18c6b2a9b6f5032b2637747eb",
+          "a5cc7b0bd862e2e5da90fcdc42e5922533c3b2df"
+        ],
+        "shared_commits": 4
+      }
+    ]
+  },
+  "coupling": [
+    {
+      "a": "src/invoice.py",
+      "a_commits": 4,
+      "a_given_b": 1.0,
+      "b": "tests/test_totals.py",
+      "b_commits": 4,
+      "b_given_a": 1.0,
+      "degree": 1.0,
+      "evidence_commits": [
+        "325f68ebc9d5605d8fe7109442c69070a2df7190",
+        "518aafe765298165d11395e40bb7ae258d2535b9",
+        "59a130ef75c0d4f18c6b2a9b6f5032b2637747eb",
+        "a5cc7b0bd862e2e5da90fcdc42e5922533c3b2df"
+      ],
+      "shared_commits": 4
+    },
+    {
+      "a": "src/invoice.py",
+      "a_commits": 4,
+      "a_given_b": 0.75,
+      "b": "src/quote.py",
+      "b_commits": 4,
+      "b_given_a": 0.75,
+      "degree": 0.75,
+      "evidence_commits": [
+        "325f68ebc9d5605d8fe7109442c69070a2df7190",
+        "518aafe765298165d11395e40bb7ae258d2535b9",
+        "59a130ef75c0d4f18c6b2a9b6f5032b2637747eb"
+      ],
+      "shared_commits": 3
+    },
+    {
+      "a": "src/quote.py",
+      "a_commits": 4,
+      "a_given_b": 0.75,
+      "b": "tests/test_totals.py",
+      "b_commits": 4,
+      "b_given_a": 0.75,
+      "degree": 0.75,
+      "evidence_commits": [
+        "325f68ebc9d5605d8fe7109442c69070a2df7190",
+        "518aafe765298165d11395e40bb7ae258d2535b9",
+        "59a130ef75c0d4f18c6b2a9b6f5032b2637747eb"
+      ],
+      "shared_commits": 3
+    }
+  ],
+  "coverage": {
+    "broad_commits_omitted_from_coupling": 2,
+    "coupling_eligible_commits": 6,
+    "excluded_snapshot_paths": 6,
+    "historical_only_paths": 0,
+    "included_commits": 8,
+    "merge_commits_omitted": 0,
+    "selected_paths": 4,
+    "snapshot_entries": 10,
+    "snapshot_states": {
+      "text": 4
+    }
+  },
+  "files": [
+    {
+      "added_lines": 12,
+      "binary_changes": 0,
+      "component": "application",
+      "deleted_lines": 3,
+      "evidence_commits": [
+        "325f68ebc9d5605d8fe7109442c69070a2df7190",
+        "518aafe765298165d11395e40bb7ae258d2535b9",
+        "59a130ef75c0d4f18c6b2a9b6f5032b2637747eb",
+        "87591868f26cc36e453a5d79cc352ec06c697400",
+        "a5cc7b0bd862e2e5da90fcdc42e5922533c3b2df"
+      ],
+      "monthly_revisions": {
+        "2024-01": 5
+      },
+      "path": "src/invoice.py",
+      "revisions": 5,
+      "shape": {
+        "indent_max": 2.0,
+        "indent_mean": 1.222222,
+        "indent_sd_population": 0.628539,
+        "indent_total": 11.0,
+        "nonblank_lines": 9
+      },
+      "snapshot_state": "text",
+      "sum_of_coupling": 7
+    },
+    {
+      "added_lines": 13,
+      "binary_changes": 0,
+      "component": "application",
+      "deleted_lines": 3,
+      "evidence_commits": [
+        "325f68ebc9d5605d8fe7109442c69070a2df7190",
+        "4d48a1fcb7788bfc1fbc8b587b1d5543937ae3ee",
+        "518aafe765298165d11395e40bb7ae258d2535b9",
+        "59a130ef75c0d4f18c6b2a9b6f5032b2637747eb",
+        "87591868f26cc36e453a5d79cc352ec06c697400"
+      ],
+      "monthly_revisions": {
+        "2024-01": 5
+      },
+      "path": "src/quote.py",
+      "revisions": 5,
+      "shape": {
+        "indent_max": 2.0,
+        "indent_mean": 1.0,
+        "indent_sd_population": 0.666667,
+        "indent_total": 9.0,
+        "nonblank_lines": 9
+      },
+      "snapshot_state": "text",
+      "sum_of_coupling": 6
+    },
+    {
+      "added_lines": 15,
+      "binary_changes": 0,
+      "component": "tests",
+      "deleted_lines": 6,
+      "evidence_commits": [
+        "325f68ebc9d5605d8fe7109442c69070a2df7190",
+        "518aafe765298165d11395e40bb7ae258d2535b9",
+        "59a130ef75c0d4f18c6b2a9b6f5032b2637747eb",
+        "87591868f26cc36e453a5d79cc352ec06c697400",
+        "a5cc7b0bd862e2e5da90fcdc42e5922533c3b2df"
+      ],
+      "monthly_revisions": {
+        "2024-01": 5
+      },
+      "path": "tests/test_totals.py",
+      "revisions": 5,
+      "shape": {
+        "indent_max": 1.0,
+        "indent_mean": 0.428571,
+        "indent_sd_population": 0.494872,
+        "indent_total": 3.0,
+        "nonblank_lines": 7
+      },
+      "snapshot_state": "text",
+      "sum_of_coupling": 7
+    },
+    {
+      "added_lines": 2,
+      "binary_changes": 0,
+      "component": "documentation",
+      "deleted_lines": 1,
+      "evidence_commits": [
+        "87591868f26cc36e453a5d79cc352ec06c697400",
+        "90ad44016340813c4d7251daeca4dd6a100ab431"
+      ],
+      "monthly_revisions": {
+        "2024-01": 2
+      },
+      "path": "README.md",
+      "revisions": 2,
+      "shape": {
+        "indent_max": 0.0,
+        "indent_mean": 0.0,
+        "indent_sd_population": 0.0,
+        "indent_total": 0.0,
+        "nonblank_lines": 1
+      },
+      "snapshot_state": "text",
+      "sum_of_coupling": 0
+    }
+  ],
+  "limitations": [
+    "Commit counts measure recorded change sets, not effort, time, defects, or risk probabilities.",
+    "Squash, rebases, commit granularity and omitted merges can distort activity and co-change.",
+    "Paths are not stitched across renames/moves; rename adds/deletes can create spurious co-change.",
+    "Nonblank lines include comments; indentation is a shape proxy, not cognitive complexity or Code Health.",
+    "Same-commit coupling omits cross-commit, cross-repository and ticket-level relationships.",
+    "Conditional co-change rates express association, not temporal order or causal direction.",
+    "Default exclusions are path heuristics; verify generated, vendored, test, configuration and documentation scope.",
+    "Snapshot is the pinned revision; it is not necessarily the state at window end. Dirty worktree is ignored.",
+    "No defect, delivery, business-cost or staff-availability data was joined.",
+    "Fewer than 30 non-merge commits: sparse evidence; 30 is a disclosure heuristic, not a statistical validity threshold."
+  ],
+  "metadata": {
+    "attribute_source_revision": "66e51e94deef1d8fe3919cba8029b10106fa3e96",
+    "config_sha256": "ffd11b1b0d6adbbeeabdaf22044abcc5f5a6642b0bf1bd7f353bd94d37a26d7f",
+    "effective_config": {
+      "components": [
+        {
+          "name": "application",
+          "patterns": [
+            "src/*"
+          ]
+        },
+        {
+          "name": "tests",
+          "patterns": [
+            "tests/*"
+          ]
+        },
+        {
+          "name": "documentation",
+          "patterns": [
+            "README.md"
+          ]
+        }
+      ],
+      "coupling_max_files": 4,
+      "coupling_min_degree": 0.5,
+      "coupling_min_shared": 3,
+      "exclude": [
+        "vendor/*",
+        "*/vendor/*",
+        "node_modules/*",
+        "*/node_modules/*",
+        "dist/*",
+        "*/dist/*",
+        "build/*",
+        "*/build/*",
+        "*.min.js",
+        "*.map",
+        "*.lock",
+        "package-lock.json",
+        "*/package-lock.json",
+        "yarn.lock",
+        "pnpm-lock.yaml"
+      ],
+      "include": [
+        "*"
+      ],
+      "max_blob_bytes": 2000000,
+      "max_commits": 20000,
+      "max_files": 50000,
+      "social": {
+        "alias_entries": 0,
+        "enabled": false,
+        "exclude_author_patterns": 0
+      },
+      "tab_width": 4,
+      "trend_max_samples": 4,
+      "trend_paths": [
+        "src/invoice.py",
+        "src/quote.py"
+      ]
+    },
+    "git_diff_context_sha256": "4138974cbfcdc4d46401217eb878ed7013f584ba7d9c433bfee904d8112e8781",
+    "git_version": "git version 2.54.0 (Apple Git-157)",
+    "merge_policy": "exclude_merge_commits_include_reachable_nonmerges",
+    "rename_policy": "separate_paths",
+    "revision": "66e51e94deef1d8fe3919cba8029b10106fa3e96",
+    "shallow": false,
+    "tool_version": "1.0.1",
+    "window": {
+      "since_inclusive_utc": "2024-01-01",
+      "timestamp": "committer",
+      "until_exclusive_utc": "2024-02-01"
+    }
+  },
+  "schema_version": 1,
+  "social": {
+    "enabled": false
+  },
+  "trends": [
+    {
+      "available_change_snapshots": 5,
+      "path": "src/invoice.py",
+      "pinned_snapshot": {
+        "commit": "66e51e94deef1d8fe3919cba8029b10106fa3e96",
+        "shape": {
+          "indent_max": 2.0,
+          "indent_mean": 1.222222,
+          "indent_sd_population": 0.628539,
+          "indent_total": 11.0,
+          "nonblank_lines": 9
+        },
+        "state": "text"
+      },
+      "samples": [
+        {
+          "commit": "87591868f26cc36e453a5d79cc352ec06c697400",
+          "committer_date_utc": "2024-01-01T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.142857,
+            "indent_sd_population": 0.638877,
+            "indent_total": 8.0,
+            "nonblank_lines": 7
+          },
+          "state": "text"
+        },
+        {
+          "commit": "325f68ebc9d5605d8fe7109442c69070a2df7190",
+          "committer_date_utc": "2024-01-02T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.142857,
+            "indent_sd_population": 0.638877,
+            "indent_total": 8.0,
+            "nonblank_lines": 7
+          },
+          "state": "text"
+        },
+        {
+          "commit": "518aafe765298165d11395e40bb7ae258d2535b9",
+          "committer_date_utc": "2024-01-03T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.142857,
+            "indent_sd_population": 0.638877,
+            "indent_total": 8.0,
+            "nonblank_lines": 7
+          },
+          "state": "text"
+        },
+        {
+          "commit": "a5cc7b0bd862e2e5da90fcdc42e5922533c3b2df",
+          "committer_date_utc": "2024-01-07T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.222222,
+            "indent_sd_population": 0.628539,
+            "indent_total": 11.0,
+            "nonblank_lines": 9
+          },
+          "state": "text"
+        }
+      ],
+      "sampling": "evenly_by_ancestry_index_including_endpoints"
+    },
+    {
+      "available_change_snapshots": 5,
+      "path": "src/quote.py",
+      "pinned_snapshot": {
+        "commit": "66e51e94deef1d8fe3919cba8029b10106fa3e96",
+        "shape": {
+          "indent_max": 2.0,
+          "indent_mean": 1.0,
+          "indent_sd_population": 0.666667,
+          "indent_total": 9.0,
+          "nonblank_lines": 9
+        },
+        "state": "text"
+      },
+      "samples": [
+        {
+          "commit": "87591868f26cc36e453a5d79cc352ec06c697400",
+          "committer_date_utc": "2024-01-01T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.142857,
+            "indent_sd_population": 0.638877,
+            "indent_total": 8.0,
+            "nonblank_lines": 7
+          },
+          "state": "text"
+        },
+        {
+          "commit": "325f68ebc9d5605d8fe7109442c69070a2df7190",
+          "committer_date_utc": "2024-01-02T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.142857,
+            "indent_sd_population": 0.638877,
+            "indent_total": 8.0,
+            "nonblank_lines": 7
+          },
+          "state": "text"
+        },
+        {
+          "commit": "518aafe765298165d11395e40bb7ae258d2535b9",
+          "committer_date_utc": "2024-01-03T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.142857,
+            "indent_sd_population": 0.638877,
+            "indent_total": 8.0,
+            "nonblank_lines": 7
+          },
+          "state": "text"
+        },
+        {
+          "commit": "4d48a1fcb7788bfc1fbc8b587b1d5543937ae3ee",
+          "committer_date_utc": "2024-01-06T12:00:00+00:00",
+          "shape": {
+            "indent_max": 2.0,
+            "indent_mean": 1.0,
+            "indent_sd_population": 0.666667,
+            "indent_total": 9.0,
+            "nonblank_lines": 9
+          },
+          "state": "text"
+        }
+      ],
+      "sampling": "evenly_by_ancestry_index_including_endpoints"
+    }
+  ]
+}

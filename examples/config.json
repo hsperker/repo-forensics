@@ -1,0 +1,10 @@
+{
+  "coupling_max_files": 4,
+  "components": [
+    {"name": "application", "patterns": ["src/*"]},
+    {"name": "tests", "patterns": ["tests/*"]},
+    {"name": "documentation", "patterns": ["README.md"]}
+  ],
+  "trend_paths": ["src/invoice.py", "src/quote.py"],
+  "trend_max_samples": 4
+}
